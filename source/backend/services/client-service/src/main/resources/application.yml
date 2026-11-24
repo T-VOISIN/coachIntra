@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: client-service
+
+  # Base H2 en mémoire pour tester sans Docker (données perdues à chaque arrêt).
+  # MODE=MySQL : H2 imite la syntaxe de MySQL.
+  # Pour passer à MySQL plus tard : changer l'url et ajouter username / password via des variables d'environnement.
+  datasource:
+    url: jdbc:h2:mem:client_db;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+
+  jpa:
+    hibernate:
+      # Hibernate vérifie que les entités correspondent aux tables, sans rien créer.
+      # Ce sont les scripts Flyway (db/migration/) qui créent les tables.
+      ddl-auto: validate
+    # Désactive "Open Session In View" : la session JPA se ferme à la fin du service, pas après la réponse HTTP.
+    open-in-view: false
+
+  # Console web pour voir la base H2 : http://localhost:8082/h2-console
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8082

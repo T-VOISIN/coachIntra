@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: notification-service
+
+  # Pas de base de données : ce service ne fait qu'envoyer des e-mails.
+  # La configuration du serveur d'e-mails (spring.mail.*) sera ajoutée plus tard,
+  # avec les identifiants en variables d'environnement.
+
+server:
+  port: 8085
