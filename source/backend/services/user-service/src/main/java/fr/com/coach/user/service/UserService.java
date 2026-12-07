@@ -3,6 +3,7 @@ package fr.com.coach.user.service;
 import org.springframework.stereotype.Service;
 
 import fr.com.coach.user.repository.UserRepository;
+import fr.com.coach.user.entity.*;
 
 @Service 
 public class UserService {
@@ -14,7 +15,15 @@ public class UserService {
     }
 
     public User createUser(String email, String firstName, String lastName, Role role) {
-        User newUser = 
-    }   
+        User newUser = User.builder()
+                .email(email)
+                .firstName(firstName)
+                .lastName(lastName)
+                .role(role)
+                .status(UserStatus.INVITED) // pas encore de mot de passe : il est invité
+                .build();
+
+        return userRepository.save(newUser);
+    }
 
 }
